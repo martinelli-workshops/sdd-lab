@@ -412,6 +412,29 @@
   <p class="small muted" style="margin-top:1em">Faster than the others? Every lab has a bonus task.</p>
 </section>
 
+<section>
+  <div class="eyebrow"><b>Labs</b><span>10:59</span></div>
+  <h2>Check your skills</h2>
+  <table>
+    <tr><th>Plugin</th><th>Skills</th><th>When</th></tr>
+    <tr><td style="white-space:nowrap"><code>aiup-core</code></td><td>Process: <code>/requirements</code>, <code>/use-case-spec</code>, <code>/spec-review</code>, <code>/next</code> …</td><td style="white-space:nowrap">Now</td></tr>
+    <tr><td style="white-space:nowrap"><code>aiup-flyway</code></td><td>Migration layer</td><td style="white-space:nowrap">Part 2</td></tr>
+    <tr><td style="white-space:nowrap"><code>aiup-jooq</code></td><td>Persistence layer</td><td style="white-space:nowrap">Part 2</td></tr>
+    <tr><td style="white-space:nowrap"><code>aiup-spring-boot</code></td><td>Service, REST and client layer</td><td style="white-space:nowrap">Part 2</td></tr>
+    <tr><td style="white-space:nowrap"><code>aiup-vaadin</code></td><td>UI layer and E2E tests</td><td style="white-space:nowrap">Part 2</td></tr>
+  </table>
+  <div class="box" style="margin-top:0.8em">
+    <p class="small" style="margin:0"><b>Not installed yet?</b> Restart <code>claude</code> afterwards. <b>Check:</b> <code>/plugin</code> → Installed lists all five, and <code>/req</code> offers <code>/requirements</code>.</p>
+    <pre style="font-size:0.68em"><code>/plugin marketplace add ai-unified-process/marketplace
+/plugin install aiup-core@ai-unified-process-marketplace
+/plugin install aiup-flyway@ai-unified-process-marketplace
+/plugin install aiup-jooq@ai-unified-process-marketplace
+/plugin install aiup-spring-boot@ai-unified-process-marketplace
+/plugin install aiup-vaadin@ai-unified-process-marketplace</code></pre>
+  </div>
+  <aside class="notes">Codespaces has the plugins already. Local users who declined the prompt at startup install them now. Copilot CLI reads the same marketplace from .github/copilot/settings.json. One process plugin, one plugin per technology: docs/architecture/stack.md says which layer skill builds which layer.</aside>
+</section>
+
 <!-- ============ LAB 1 ============ -->
 <section class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
