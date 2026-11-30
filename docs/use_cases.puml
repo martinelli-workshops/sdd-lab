@@ -1,0 +1,76 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Guest" as guest
+actor "Staff Member" as staff
+actor "Receptionist" as receptionist
+actor "Housekeeper" as housekeeper
+actor "Manager" as manager
+
+receptionist -up-|> staff
+housekeeper -up-|> staff
+manager -up-|> staff
+
+rectangle "Hotel Reservation System" {
+    usecase "UC-001\nSearch Available Room Types" as UC001
+    usecase "UC-002\nReserve Room Online" as UC002
+    usecase "UC-003\nView Own Reservation" as UC003
+    usecase "UC-004\nCancel Own Reservation" as UC004
+
+    usecase "UC-005\nCreate Reservation" as UC005
+    usecase "UC-006\nSearch Reservations" as UC006
+    usecase "UC-007\nChange Reservation" as UC007
+    usecase "UC-008\nCancel Reservation" as UC008
+    usecase "UC-009\nCheck In Guest" as UC009
+    usecase "UC-010\nCheck Out Guest" as UC010
+    usecase "UC-011\nView Room Overview" as UC011
+    usecase "UC-012\nMark No-Show" as UC012
+
+    usecase "UC-013\nView Rooms to Clean" as UC013
+    usecase "UC-014\nMark Room as Clean" as UC014
+    usecase "UC-015\nMark Room Out of Service" as UC015
+
+    usecase "UC-016\nManage Room Types" as UC016
+    usecase "UC-017\nManage Rooms" as UC017
+    usecase "UC-018\nManage Staff Accounts" as UC018
+    usecase "UC-019\nView Occupancy Report" as UC019
+    usecase "UC-020\nView Revenue Report" as UC020
+
+    usecase "UC-021\nSign In" as UC021
+}
+
+guest --> UC001
+guest --> UC002
+guest --> UC003
+guest --> UC004
+
+receptionist --> UC005
+receptionist --> UC006
+receptionist --> UC007
+receptionist --> UC008
+receptionist --> UC009
+receptionist --> UC010
+receptionist --> UC011
+receptionist --> UC012
+
+housekeeper --> UC013
+housekeeper --> UC014
+housekeeper --> UC015
+
+manager --> UC016
+manager --> UC017
+manager --> UC018
+manager --> UC019
+manager --> UC020
+
+staff --> UC021
+
+UC002 .> UC001 : <<include>>
+
+note right of UC021
+  Precondition of every staff use case:
+  the staff member is signed in with
+  an active staff account of the role.
+end note
+
+@enduml
