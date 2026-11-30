@@ -1,8 +1,9 @@
 # ADR-001: Validate in the UI layer too
 
-**Status:** Accepted  
+**Status:** Superseded  
 **Date:** 2026-11-30  
 **Requirements:** NFR-008  
+**Superseded by:** ADR-002  
 
 ## Context
 

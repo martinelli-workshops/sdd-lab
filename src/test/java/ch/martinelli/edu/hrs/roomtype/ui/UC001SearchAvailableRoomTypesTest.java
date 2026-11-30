@@ -272,7 +272,7 @@ class UC001SearchAvailableRoomTypesTest extends HrsBrowserlessTest {
     @UseCase(id = "UC-001", scenario = "A1: Invalid Search Criteria", businessRules = {"BR-001"},
             requirements = {"NFR-008"})
     void broken_rule_is_shown_at_the_field_before_searching() {
-        // ADR-001: the guest sees the error at the field while filling in the form
+        // ADR-002: the guest sees the error at the field while filling in the form
         test(arrivalDate).setValue(LocalDate.of(2027, 7, 4));
         test(departureDate).setValue(LocalDate.of(2027, 7, 1));
 
@@ -290,6 +290,57 @@ class UC001SearchAvailableRoomTypesTest extends HrsBrowserlessTest {
 
         assertThat(departureDate.isInvalid()).isFalse();
         assertThat(names()).containsExactly("Single", "Double", "Twin", "Family");
+    }
+
+    // ---------------------------------------------------------------- Restricted fields (ADR-002)
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = {"BR-002"}, requirements = {"NFR-008"})
+    void arrival_date_picker_offers_only_the_reservation_window() {
+        assertThat(arrivalDate.getMin()).isEqualTo(TODAY);
+        assertThat(arrivalDate.getMax()).isEqualTo(TODAY.plusDays(365));
+    }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-003"}, requirements = {"NFR-008"})
+    void departure_date_picker_offers_only_one_to_thirty_nights_after_arrival() {
+        test(arrivalDate).setValue(LocalDate.of(2027, 7, 1));
+
+        assertThat(departureDate.getMin()).isEqualTo(LocalDate.of(2027, 7, 2));
+        assertThat(departureDate.getMax()).isEqualTo(LocalDate.of(2027, 7, 31));
+    }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-003"}, requirements = {"NFR-008"})
+    void departure_date_limits_follow_a_changed_arrival_date() {
+        test(arrivalDate).setValue(LocalDate.of(2027, 7, 1));
+        test(arrivalDate).setValue(LocalDate.of(2027, 9, 15));
+
+        assertThat(departureDate.getMin()).isEqualTo(LocalDate.of(2027, 9, 16));
+        assertThat(departureDate.getMax()).isEqualTo(LocalDate.of(2027, 10, 15));
+    }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = {"BR-004"}, requirements = {"NFR-008"})
+    void number_of_persons_field_does_not_go_below_one() {
+        assertThat(numberOfPersons.getMin()).isEqualTo(1);
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Invalid Search Criteria",
+            businessRules = {"BR-001", "BR-002", "BR-003", "BR-004"}, requirements = {"NFR-008"})
+    void typed_value_outside_the_limits_shows_the_message_of_the_rule() {
+        // the fields' own validation shows the same messages as the service (ADR-002)
+        assertThat(arrivalDate.getI18n().getMinErrorMessage())
+            .isEqualTo("Arrival date must be between today and 365 days from today (BR-002).");
+        assertThat(arrivalDate.getI18n().getMaxErrorMessage())
+            .isEqualTo("Arrival date must be between today and 365 days from today (BR-002).");
+        assertThat(departureDate.getI18n().getMinErrorMessage())
+            .isEqualTo("Departure date must be after the arrival date (BR-001).");
+        assertThat(departureDate.getI18n().getMaxErrorMessage())
+            .isEqualTo("A stay can have at most 30 nights; longer stays are reserved at the reception (BR-003).");
+        assertThat(numberOfPersons.getI18n().getMinErrorMessage())
+            .isEqualTo("Number of persons must be at least 1 (BR-004).");
     }
 
     // ---------------------------------------------------------------- A2: No Room Type Accommodates

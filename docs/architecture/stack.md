@@ -35,7 +35,7 @@ of their own for the layers below unless a run names them (`/use-case-test UC-00
 
 The Vaadin Flow views call the service layer directly; the project has no REST API and calls no external system.
 
-**E2E scope:** Use cases and test cases
+**E2E scope:** Test cases only
 
 `Use cases and test cases`: `/use-case-test` adds a browser test to every use case offered through the UI, and
 `/test-case-implement` automates the TC-* journeys. `Test cases only`: browser tests are written for the journeys

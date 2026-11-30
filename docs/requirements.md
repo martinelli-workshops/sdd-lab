@@ -39,9 +39,9 @@ calculates the total price and produces the invoice, the guest pays at the hotel
 
 | ID      | Title              | Requirement                                                                                                                       | Category     | Priority | Status |
 |---------|--------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------------|----------|--------|
-| NFR-001 | Response Time      | 95% of all page loads and searches must complete within 2 seconds, measured on the server with 20 concurrent users.               | Performance  | High     | Open   |
+| NFR-001 | Response Time      | 95% of all page loads and searches must complete within 1 second, measured on the server with 20 concurrent users.                | Performance  | High     | Open   |
 | NFR-002 | Concurrent Users   | The system must serve 50 concurrent user sessions (guests and staff members together) without exceeding the time of NFR-001.     | Scalability  | Medium   | Open   |
-| NFR-003 | Availability       | The guest functions must be available 99.5% of the time per calendar month, excluding announced maintenance windows.              | Availability | Medium   | Open   |
+| NFR-003 | Availability       | The guest functions must be available 99% of the time per calendar month, excluding announced maintenance windows.                | Availability | Medium   | Open   |
 | NFR-004 | Backup             | All data must be backed up daily, so that a restore loses at most 24 hours of data, and a restore must complete within 4 hours.   | Availability | Medium   | Open   |
 | NFR-005 | Password Storage   | Passwords of staff accounts must be stored only as salted hashes with bcrypt or Argon2, never in plain text.                      | Security     | High     | Open   |
 | NFR-006 | Role-Based Access  | Every staff function must be accessible only to a signed-in staff member whose role grants it; every other access is denied.      | Security     | High     | Open   |

@@ -31,7 +31,7 @@
 **Trigger:** A search criterion is missing, the departure date is not after the arrival date, the arrival date lies outside the reservation window, the stay has more than 30 nights, or the number of persons is less than one (step 4)  
 **Flow:**
 
-1. System displays a message for every criterion that is missing or not met, naming the criterion and the rule it breaks (BR-001, BR-002, BR-003, BR-004).
+1. System displays a message at every criterion that is missing or not met, naming the criterion and the rule it breaks (BR-001, BR-002, BR-003, BR-004): "Arrival date is required.", "Departure date is required.", "Number of persons is required.", "Departure date must be after the arrival date (BR-001).", "Arrival date must be between today and 365 days from today (BR-002).", "A stay can have at most 30 nights; longer stays are reserved at the reception (BR-003).", or "Number of persons must be at least 1 (BR-004)."
 2. Use case continues at step 3.
 
 ### A2: No Room Type Accommodates the Number of Persons
@@ -39,7 +39,7 @@
 **Trigger:** The number of persons exceeds the capacity of every active room type (step 5)  
 **Flow:**
 
-1. System displays a message stating the largest capacity of the active room types.
+1. System displays the message "No room type accommodates N persons. The largest room type accommodates M persons.", where N is the number of persons and M the largest capacity of the active room types.
 2. Guest changes the search criteria, or ends the search.
 3. Use case continues at step 3, or the use case ends.
 
@@ -48,7 +48,7 @@
 **Trigger:** No room type that accommodates the number of persons has a free room for every night of the stay (step 5)  
 **Flow:**
 
-1. System displays a message that no room type is available for the stay.
+1. System displays the message "No room type is available for this stay."
 2. Guest changes the search criteria, or ends the search.
 3. Use case continues at step 3, or the use case ends.
 
@@ -70,7 +70,7 @@ The departure date must be after the arrival date; a stay has at least one night
 
 ### BR-002: Reservation Window
 
-The arrival date must be today or later and at most 365 days after today. Today is a valid arrival date. Today is the current date at the location of the hotel.
+The arrival date must be today or later and at most 365 days after today. Today is a valid arrival date. Today is the current date at the location of the hotel, in the time zone Europe/Zurich.
 
 ### BR-003: Maximum Stay
 

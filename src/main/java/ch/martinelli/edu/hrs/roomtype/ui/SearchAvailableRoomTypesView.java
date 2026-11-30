@@ -42,6 +42,18 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
 
     private static final int MAX_NIGHTS = 30;
 
+    private static final String ARRIVAL_OUTSIDE_WINDOW =
+            "Arrival date must be between today and 365 days from today (BR-002).";
+
+    private static final String DEPARTURE_NOT_AFTER_ARRIVAL =
+            "Departure date must be after the arrival date (BR-001).";
+
+    private static final String STAY_TOO_LONG =
+            "A stay can have at most 30 nights; longer stays are reserved at the reception (BR-003).";
+
+    private static final String TOO_FEW_PERSONS =
+            "Number of persons must be at least 1 (BR-004).";
+
     private final transient RoomTypeService roomTypeService;
 
     private final transient Clock clock;
@@ -65,6 +77,7 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
         departureDate.setRequiredIndicatorVisible(true);
         numberOfPersons.setRequiredIndicatorVisible(true);
         numberOfPersons.setStepButtonsVisible(true);
+        restrictSearchCriteria();
         bindSearchCriteria();
 
         Button search = new Button("Search", event -> search());
@@ -90,14 +103,48 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
     }
 
     /**
-     * ADR-001: checks the search criteria in the form, with the messages of the service (A1).
+     * ADR-002: restricts the date pickers and the number field to the values the rules allow,
+     * with the messages of the service when a typed value is outside the limits (A1).
+     */
+    private void restrictSearchCriteria() {
+        LocalDate today = LocalDate.now(clock);
+
+        // UC-001 BR-002: Arrival is today or later and at most 365 days after today.
+        arrivalDate.setMin(today);
+        arrivalDate.setMax(today.plusDays(RESERVATION_WINDOW_DAYS));
+        arrivalDate.setI18n(new DatePicker.DatePickerI18n()
+            .setMinErrorMessage(ARRIVAL_OUTSIDE_WINDOW)
+            .setMaxErrorMessage(ARRIVAL_OUTSIDE_WINDOW));
+
+        departureDate.setI18n(new DatePicker.DatePickerI18n()
+            .setMinErrorMessage(DEPARTURE_NOT_AFTER_ARRIVAL)
+            .setMaxErrorMessage(STAY_TOO_LONG));
+        restrictDepartureDate(arrivalDate.getValue());
+
+        // UC-001 BR-004: The number of persons is at least one.
+        numberOfPersons.setMin(1);
+        numberOfPersons.setI18n(new IntegerField.IntegerFieldI18n()
+            .setMinErrorMessage(TOO_FEW_PERSONS));
+    }
+
+    // UC-001 BR-001: The departure date must be after the arrival date.
+    // UC-001 BR-003: A stay searched online has at most 30 nights.
+    private void restrictDepartureDate(LocalDate arrival) {
+        LocalDate earliestArrival = arrival != null ? arrival : LocalDate.now(clock);
+        LocalDate latestArrival = arrival != null ? arrival
+                : LocalDate.now(clock).plusDays(RESERVATION_WINDOW_DAYS);
+        departureDate.setMin(earliestArrival.plusDays(1));
+        departureDate.setMax(latestArrival.plusDays(MAX_NIGHTS));
+    }
+
+    /**
+     * ADR-002: checks the search criteria in the form, with the messages of the service (A1).
      */
     private void bindSearchCriteria() {
         // UC-001 BR-002: Arrival is today or later and at most 365 days after today.
         binder.forField(arrivalDate)
             .asRequired("Arrival date is required.")
-            .withValidator(this::isInReservationWindow,
-                    "Arrival date must be between today and 365 days from today (BR-002).")
+            .withValidator(this::isInReservationWindow, ARRIVAL_OUTSIDE_WINDOW)
             .bind("arrivalDate");
 
         // UC-001 BR-001: The departure date must be after the arrival date.
@@ -105,19 +152,20 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
         var departureBinding = binder.forField(departureDate)
             .asRequired("Departure date is required.")
             .withValidator(departure -> arrivalDate.isEmpty() || departure.isAfter(arrivalDate.getValue()),
-                    "Departure date must be after the arrival date (BR-001).")
+                    DEPARTURE_NOT_AFTER_ARRIVAL)
             .withValidator(departure -> arrivalDate.isEmpty()
                     || ChronoUnit.DAYS.between(arrivalDate.getValue(), departure) <= MAX_NIGHTS,
-                    "A stay can have at most 30 nights; longer stays are reserved at the reception (BR-003).")
+                    STAY_TOO_LONG)
             .bind("departureDate");
 
         // UC-001 BR-004: The number of persons is at least one.
         binder.forField(numberOfPersons)
             .asRequired("Number of persons is required.")
-            .withValidator(persons -> persons >= 1, "Number of persons must be at least 1 (BR-004).")
+            .withValidator(persons -> persons >= 1, TOO_FEW_PERSONS)
             .bind("numberOfPersons");
 
         arrivalDate.addValueChangeListener(event -> {
+            restrictDepartureDate(event.getValue());
             if (!departureDate.isEmpty()) {
                 departureBinding.validate();
             }

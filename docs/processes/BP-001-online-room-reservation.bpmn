@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_BP-001" targetNamespace="http://bpmn.io/schema/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">
+  <bpmn:collaboration id="Collaboration_BP-001">
+    <bpmn:participant id="Participant_Hotel" name="Hotel" processRef="BP-001" />
+  </bpmn:collaboration>
+  <bpmn:process id="BP-001" name="Online Room Reservation" isExecutable="false">
+    <bpmn:documentation>Goal: A guest finds an available room type and reserves it online; or the search ends without an available room type.
+Trigger: A guest wants to stay at the hotel and searches online.
+Requirements: FR-001, FR-002, FR-003
+Status: Draft</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_BP-001">
+      <bpmn:lane id="Lane_Guest" name="Guest">
+        <bpmn:flowNodeRef>StartEvent_StayWantedOnline</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_SearchAvailableRoomTypes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_RoomTypeAvailable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_ReserveRoomOnline</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_RoomReserved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_NoRoomAvailable</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_StayWantedOnline" name="Stay wanted online" />
+    <bpmn:userTask id="Activity_SearchAvailableRoomTypes" name="UC-001 Search Available Room Types" />
+    <bpmn:exclusiveGateway id="Gateway_RoomTypeAvailable" name="Room type available?" />
+    <bpmn:userTask id="Activity_ReserveRoomOnline" name="UC-002 Reserve Room Online" />
+    <bpmn:endEvent id="EndEvent_RoomReserved" name="Room reserved" />
+    <bpmn:endEvent id="EndEvent_NoRoomAvailable" name="No room available" />
+    <bpmn:sequenceFlow id="Flow_StayWantedOnline" sourceRef="StartEvent_StayWantedOnline" targetRef="Activity_SearchAvailableRoomTypes" />
+    <bpmn:sequenceFlow id="Flow_Searched" sourceRef="Activity_SearchAvailableRoomTypes" targetRef="Gateway_RoomTypeAvailable" />
+    <bpmn:sequenceFlow id="Flow_RoomTypeAvailable_Yes" name="yes" sourceRef="Gateway_RoomTypeAvailable" targetRef="Activity_ReserveRoomOnline" />
+    <bpmn:sequenceFlow id="Flow_RoomTypeAvailable_No" name="no" sourceRef="Gateway_RoomTypeAvailable" targetRef="EndEvent_NoRoomAvailable" />
+    <bpmn:sequenceFlow id="Flow_ReservedOnline" sourceRef="Activity_ReserveRoomOnline" targetRef="EndEvent_RoomReserved" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_BP-001">
+      <bpmndi:BPMNShape id="Participant_Hotel_di" bpmnElement="Participant_Hotel" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="840" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Guest_di" bpmnElement="Lane_Guest" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="810" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_StayWantedOnline_di" bpmnElement="StartEvent_StayWantedOnline">
+        <dc:Bounds x="302" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_SearchAvailableRoomTypes_di" bpmnElement="Activity_SearchAvailableRoomTypes">
+        <dc:Bounds x="420" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_RoomTypeAvailable_di" bpmnElement="Gateway_RoomTypeAvailable" isMarkerVisible="true">
+        <dc:Bounds x="595" y="115" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_ReserveRoomOnline_di" bpmnElement="Activity_ReserveRoomOnline">
+        <dc:Bounds x="720" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_RoomReserved_di" bpmnElement="EndEvent_RoomReserved">
+        <dc:Bounds x="902" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_NoRoomAvailable_di" bpmnElement="EndEvent_NoRoomAvailable">
+        <dc:Bounds x="752" y="242" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_StayWantedOnline_di" bpmnElement="Flow_StayWantedOnline">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="420" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Searched_di" bpmnElement="Flow_Searched">
+        <di:waypoint x="520" y="140" />
+        <di:waypoint x="595" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RoomTypeAvailable_Yes_di" bpmnElement="Flow_RoomTypeAvailable_Yes">
+        <di:waypoint x="645" y="140" />
+        <di:waypoint x="720" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RoomTypeAvailable_No_di" bpmnElement="Flow_RoomTypeAvailable_No">
+        <di:waypoint x="620" y="165" />
+        <di:waypoint x="620" y="260" />
+        <di:waypoint x="752" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ReservedOnline_di" bpmnElement="Flow_ReservedOnline">
+        <di:waypoint x="820" y="140" />
+        <di:waypoint x="902" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

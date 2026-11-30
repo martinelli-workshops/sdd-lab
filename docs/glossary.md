@@ -22,7 +22,7 @@
 | No-Show            | A reservation whose guest did not arrive by the end of the arrival day.                                                                     |                  |
 | Room Status        | The cleaning condition of a room: Clean, Dirty, or Out of Service. Only a Clean room can be assigned at check-in.                           |                  |
 | Out of Service     | The room status of a room with a defect; the room cannot be assigned until it is back in service.                                           |                  |
-| Total Price        | The number of nights of a reservation multiplied by the nightly price of its room type.                                                     |                  |
+| Total Price        | The number of nights of a reservation multiplied by the nightly price the reservation keeps from the moment it was reserved.                |                  |
 | Invoice            | The document produced at check-out that lists the nights, the nightly price, and the total price the guest pays at the reception.            | Bill             |
 | Occupancy Rate     | The share of rooms occupied by checked-in guests per night, in percent of all active rooms.                                                 |                  |
 | Revenue            | The sum of the total prices of all invoices of a period.                                                                                    |                  |
