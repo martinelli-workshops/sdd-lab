@@ -1,6 +1,7 @@
 package ch.martinelli.edu.hrs.roomtype.domain;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -62,6 +63,63 @@ public class RoomTypeService {
             .map(roomType -> new RoomTypeOffer(roomType.id(), roomType.name(), roomType.capacity(),
                     roomType.nightlyPrice(), totalPrice(roomType.nightlyPrice(), nights)))
             .toList();
+    }
+
+    /**
+     * UC-002 step 6: returns the room type's offer with its current nightly price and the total
+     * price of the stay, without an offer when the room type is no longer active or does not
+     * accommodate the persons.
+     * @throws InvalidSearchCriteriaException when the stay breaks a rule of UC-001
+     */
+    public Availability findOffer(long roomTypeId, SearchAvailableRoomTypes stay) {
+        requireValid(stay);
+        Optional<RoomTypeOffer> offer = repository.findActiveById(roomTypeId)
+            // UC-001 BR-004: A room type accommodates persons up to its capacity.
+            .filter(roomType -> roomType.capacity() >= stay.numberOfPersons())
+            .map(roomType -> new RoomTypeOffer(roomType.id(), roomType.name(), roomType.capacity(),
+                    roomType.nightlyPrice(), totalPrice(roomType.nightlyPrice(), nights(stay))));
+        String name = offer.map(RoomTypeOffer::name)
+            .orElseGet(() -> repository.findNameById(roomTypeId).orElse(""));
+        return new Availability(name, offer);
+    }
+
+    /**
+     * UC-002 step 8: locks the room type until the end of the caller's transaction and returns
+     * its offer with the current nightly price when it still has a free room for every night of
+     * the stay; otherwise the name of the room type that is no longer available (A3).
+     * @throws InvalidSearchCriteriaException when the stay breaks a rule of UC-001
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public Availability lockAvailability(long roomTypeId, SearchAvailableRoomTypes stay) {
+        requireValid(stay);
+        // UC-002 BR-005: Of two guests confirming the last free room, only one gets it.
+        String name = repository.lockForReservation(roomTypeId).orElse("");
+        // UC-002 BR-005: Stored only with a free room every night (UC-001 BR-005).
+        Optional<RoomTypeOffer> offer = repository
+            .findAvailable(stay.arrivalDate(), stay.departureDate(), stay.numberOfPersons())
+            .stream()
+            .filter(roomType -> roomType.id() == roomTypeId)
+            .findFirst()
+            .map(roomType -> new RoomTypeOffer(roomType.id(), roomType.name(), roomType.capacity(),
+                    roomType.nightlyPrice(), totalPrice(roomType.nightlyPrice(), nights(stay))));
+        return new Availability(name, offer);
+    }
+
+    /**
+     * The room type's name, and its offer when it is still offered for the stay.
+     */
+    public record Availability(String roomTypeName, Optional<RoomTypeOffer> offer) {
+    }
+
+    private void requireValid(SearchAvailableRoomTypes stay) {
+        List<SearchCriterionViolation> violations = validate(stay);
+        if (!violations.isEmpty()) {
+            throw new InvalidSearchCriteriaException(violations);
+        }
+    }
+
+    private static long nights(SearchAvailableRoomTypes stay) {
+        return ChronoUnit.DAYS.between(stay.arrivalDate(), stay.departureDate());
     }
 
     // UC-001 BR-006: Total price = number of nights × current nightly price.

@@ -245,3 +245,33 @@ The summary shows the price at the time it is displayed. If the manager changes 
 **Answered by:** Simon Martinelli, 2026-11-30  
 **Resolved in:** UC-002 BR-004  
 
+
+## OQ-018: Which format does the reservation number have?
+
+**Element:** UC-002 BR-003  
+**Raised by:** /use-case-implement, 2026-11-30  
+**Blocking:** No  
+**Status:** Resolved  
+
+BR-003 requires a reservation number that is unique and never reused, but names no format; the column holds at most
+10 characters. Readings: (a) 8 random uppercase letters and digits without look-alikes, hard to guess, which matters
+when the number alone looks up or cancels a reservation (C-007); (b) a sequential number from a database sequence,
+zero-padded, such as 0000042.
+
+**Answer:** A sequential number from a database sequence, zero-padded to seven digits, such as 0000042.  
+**Answered by:** Simon Martinelli, 2026-11-30  
+**Resolved in:** UC-002 BR-003  
+
+## OQ-019: What is the wording of the messages of the online reservation?
+
+**Element:** UC-002  
+**Raised by:** /use-case-implement, 2026-11-30  
+**Blocking:** No  
+**Status:** Resolved  
+
+A1 and A3 state what each message says, but not its text. Readings: (a) the texts below, with the rule id, as for
+UC-001 (OQ-015); (b) the same texts without the rule id.
+
+**Answer:** A1, per entry: "First name is required." / "First name can have at most 100 characters (BR-001)." / "Last name is required." / "Last name can have at most 100 characters (BR-001)." / "Email address is required." / "Email address can have at most 255 characters (BR-001)." / "Email address must be a valid email address (BR-001)." A3: "The room type <name> is no longer available for this stay."  
+**Answered by:** Simon Martinelli, 2026-11-30  
+**Resolved in:** UC-002 A1, UC-002 A3  

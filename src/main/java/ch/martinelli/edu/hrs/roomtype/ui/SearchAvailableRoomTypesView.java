@@ -1,5 +1,6 @@
 package ch.martinelli.edu.hrs.roomtype.ui;
 
+import ch.martinelli.edu.hrs.reservation.ui.ReserveRoomOnlineView;
 import ch.martinelli.edu.hrs.roomtype.domain.InvalidSearchCriteriaException;
 import ch.martinelli.edu.hrs.roomtype.domain.NoRoomTypeAccommodatesException;
 import ch.martinelli.edu.hrs.roomtype.domain.NoRoomTypeAvailableException;
@@ -9,6 +10,7 @@ import ch.martinelli.edu.hrs.roomtype.domain.SearchAvailableRoomTypes;
 import ch.martinelli.edu.hrs.roomtype.domain.SearchCriterionViolation;
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.Key;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
@@ -23,6 +25,8 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.IntegerField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.data.binder.ValidationException;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -33,10 +37,13 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-/** UC-001 Search Available Room Types. */
+/**
+ * UC-001 Search Available Room Types. UC-002 steps 1–2: the guest selects an available room
+ * type to reserve; A2 and A3 return here with the stay of the search.
+ */
 @Route("")
 @PageTitle("Search Available Room Types")
-public class SearchAvailableRoomTypesView extends VerticalLayout {
+public class SearchAvailableRoomTypesView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final int RESERVATION_WINDOW_DAYS = 365;
 
@@ -68,6 +75,8 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
 
     private final Binder<SearchAvailableRoomTypes> binder = new Binder<>(SearchAvailableRoomTypes.class);
 
+    private SearchAvailableRoomTypes lastSearch;
+
     public SearchAvailableRoomTypesView(RoomTypeService roomTypeService, Clock clock) {
         this.roomTypeService = roomTypeService;
         this.clock = clock;
@@ -95,11 +104,35 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
             .setKey("nightlyPrice").setTextAlign(ColumnTextAlign.END);
         grid.addColumn(offer -> formatPrice(offer.totalPrice())).setHeader("Total Price")
             .setKey("totalPrice").setTextAlign(ColumnTextAlign.END);
+        grid.addComponentColumn(this::reserveButton).setKey("reserve").setAutoWidth(true).setFlexGrow(0);
         grid.addThemeVariants(GridVariant.WRAP_CELL_CONTENT);
         grid.setAllRowsVisible(true);
         grid.setVisible(false);
 
         add(new H1("Search Available Room Types"), form, search, grid);
+    }
+
+    /**
+     * UC-002 A2, A3: a search handed over as query parameters is filled in and run again.
+     */
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        StayParameters.stay(event.getLocation().getQueryParameters()).ifPresent(stay -> {
+            arrivalDate.setValue(stay.arrivalDate());
+            departureDate.setValue(stay.departureDate());
+            numberOfPersons.setValue(stay.numberOfPersons());
+            search();
+        });
+    }
+
+    /**
+     * UC-002 step 2: the guest selects the room type to reserve for the searched stay.
+     */
+    private Button reserveButton(RoomTypeOffer offer) {
+        Button reserve = new Button("Reserve", event -> UI.getCurrent()
+            .navigate(ReserveRoomOnlineView.class, StayParameters.of(lastSearch, offer.id())));
+        reserve.setAriaLabel("Reserve " + offer.name());
+        return reserve;
     }
 
     /**
@@ -188,6 +221,7 @@ public class SearchAvailableRoomTypesView extends VerticalLayout {
         }
         try {
             List<RoomTypeOffer> offers = roomTypeService.searchAvailable(criteria);
+            lastSearch = criteria;
             grid.setItems(offers);
             grid.setVisible(true);
         }

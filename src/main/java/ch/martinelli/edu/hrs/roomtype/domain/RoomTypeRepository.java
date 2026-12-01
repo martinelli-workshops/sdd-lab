@@ -47,6 +47,42 @@ public class RoomTypeRepository {
     }
 
     /**
+     * Returns the active room type with the id, or empty when there is none.
+     */
+    public Optional<RoomTypeDetail> findActiveById(long id) {
+        return ctx.select(ROOM_TYPE.ID, ROOM_TYPE.NAME, ROOM_TYPE.CAPACITY, ROOM_TYPE.NIGHTLY_PRICE)
+            .from(ROOM_TYPE)
+            .where(ROOM_TYPE.ID.eq(id))
+            // UC-001 BR-004: Only active room types are offered.
+            .and(ROOM_TYPE.ACTIVE.isTrue())
+            .fetchOptional(Records.mapping(RoomTypeDetail::new));
+    }
+
+    /**
+     * Returns the name of the room type with the id, active or not, or empty when there is none.
+     */
+    public Optional<String> findNameById(long id) {
+        return ctx.select(ROOM_TYPE.NAME)
+            .from(ROOM_TYPE)
+            .where(ROOM_TYPE.ID.eq(id))
+            .fetchOptional(ROOM_TYPE.NAME);
+    }
+
+    /**
+     * Locks the room type's row until the end of the transaction, so that concurrent reservations
+     * of the same room type check and store one after the other; returns its name, or empty when
+     * the room type does not exist.
+     */
+    public Optional<String> lockForReservation(long id) {
+        // UC-002 BR-005: Of two guests confirming the last free room, only one gets it.
+        return ctx.select(ROOM_TYPE.NAME)
+            .from(ROOM_TYPE)
+            .where(ROOM_TYPE.ID.eq(id))
+            .forUpdate()
+            .fetchOptional(ROOM_TYPE.NAME);
+    }
+
+    /**
      * Returns the active room types that accommodate the number of persons and have a free room
      * for every night from the arrival date up to the night before the departure date.
      */
