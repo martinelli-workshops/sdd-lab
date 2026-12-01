@@ -7,7 +7,7 @@
 **Primary Actor:** Guest  
 **Goal:** The guest sees which room types are available for the stay and number of persons, with their price, so that they can choose a room type that fits the stay.  
 **Trigger:** A guest asks for the room types available for a stay  
-**Status:** Approved  
+**Status:** Tested  
 
 **Requirements:** [FR-001, NFR-001, NFR-003, NFR-008, NFR-009](../requirements.md)
 
