@@ -70,7 +70,7 @@ its own, with `aiup-core` and the layer plugins of your stack. Check first that 
 11. Back in HRS or in your own project: write an ADR with `/architecture-decision`, add the `archunit-junit5` dependency to the POM by hand,
     let the agent enforce the ADR with an ArchUnit rule, add a Stop hook
 12. Start a Werkstatt run: approve a specified use case on a change branch and run
-    `~/.aiup/marketplace/pipelines/werkstatt/run-local.sh UC-###` (needs `git`, `python3`, `jq`)
+    `~/.claude/plugins/marketplaces/ai-unified-process-marketplace/pipelines/werkstatt/run-local.sh UC-###` (needs `git`, `python3`, `jq`)
 
 ## AI Unified Process Plugins
 
