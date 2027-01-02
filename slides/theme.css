@@ -213,3 +213,6 @@ body { background: var(--paper); color: var(--ink); margin: 0; }
 .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6em; font-size: 0.74em; }
 .levels > * { min-width: 0; }
 .levels .box b { display: block; font-family: var(--font-display); color: var(--accent); }
+
+/* One-day variant: link to the next part on the last slide of a deck */
+.reveal .next-part { position: absolute; left: 8px; bottom: 0.2em; margin: 0; font-size: 0.7em; font-weight: 600; }

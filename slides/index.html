@@ -25,35 +25,48 @@ a.part-card:hover, a.part-card:focus-visible { border-color: var(--accent); outl
 .part-card h3 { font-family: var(--font-display); }
 .part-card ul { margin: 0.3em 0 0; padding-left: 1.1em; display: grid; gap: 0.2em; }
 .part-card li::marker { color: var(--accent); }
+.variants { display: inline-flex; border: 1.5px solid var(--accent); border-radius: 999px; overflow: hidden; margin: 0 0 1.4em; }
+.variants a { padding: 0.35em 1.2em; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.85em; }
+.variants a:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+[data-variant="full"] .variants [data-variant="full"], [data-variant="day"] .variants [data-variant="day"] { background: var(--accent); color: var(--paper); }
 .labs { font-family: var(--font-mono); font-size: 0.75em; color: var(--muted); margin-top: 0.5em; }
 </style>
 </head>
 <body>
 <main>
-  <span class="tag" style="font-size:0.75rem">Hands-on Workshop · 2 days · 3 × 3 hours</span>
+  <span class="tag" style="font-size:0.75rem" data-day="Hands-on Workshop · 1 day · 09:00–17:00">Hands-on Workshop · 1.5 days · 3 × 3 hours</span>
   <h1>Spec-Driven Development with the AI Unified Process</h1>
   <p class="lead">Simon Martinelli · Lab: <a href="https://github.com/martinelli-workshops/sdd-lab" style="color:var(--accent)">github.com/martinelli-workshops/sdd-lab</a></p>
+  <nav class="variants" aria-label="Workshop length">
+    <a href="index.html" data-variant="full">1.5 days</a>
+    <a href="index.html?days=1" data-variant="day">1 day</a>
+  </nav>
   <div class="parts">
-    <a class="part-card" href="part-1.html">
-      <span class="when">Day 1 · 10:00–13:00</span>
+    <a class="part-card" href="part-1.html" data-deck>
+      <span class="when" data-day="09:00–11:20">Day 1 · 10:00–13:00</span>
       <h3>1 · From vision to use cases</h3>
       <ul><li>Why spec-driven, choosing a method</li><li>AI Unified Process, Claude Code, security</li><li>Requirements, diagram, entity model</li><li>Use case specification, spec review</li></ul>
       <span class="labs">Labs 1–4</span>
     </a>
-    <a class="part-card" href="part-2.html">
-      <span class="when">Day 1 · 14:00–17:00</span>
+    <a class="part-card" href="part-2.html" data-deck>
+      <span class="when" data-day="11:20–14:20">Day 1 · 14:00–17:00</span>
       <h3>2 · From use cases to code and tests</h3>
-      <ul><li>Stack file and layer skills</li><li>Implement, test, spec coverage</li><li>Changing requirements</li><li>Business process to E2E tests, tokens</li></ul>
-      <span class="labs">Labs 5–8</span>
+      <ul><li>Stack file and layer skills</li><li>Implement, test, spec coverage</li><li>Changing requirements</li><li data-only="full">Business process to E2E tests, tokens</li></ul>
+      <span class="labs" data-day="Labs 5–7 · Lab 8 at home">Labs 5–8</span>
     </a>
-    <a class="part-card" href="part-3.html">
-      <span class="when">Day 2 · 10:00–13:00</span>
+    <a class="part-card" href="part-3.html" data-deck>
+      <span class="when" data-day="14:20–17:00">Day 2 · 10:00–13:00</span>
       <h3>3 · Brownfield and the harness</h3>
-      <ul><li>Reverse engineering</li><li>Harness engineering, guides and sensors</li><li>ArchUnit, hooks, SonarQube</li><li>The Werkstatt, lessons, risks</li><li>Option: your own project</li></ul>
-      <span class="labs">Labs 9–12</span>
+      <ul><li>Reverse engineering</li><li>Harness engineering, guides and sensors</li><li>ArchUnit, hooks, SonarQube</li><li>The Werkstatt, lessons, risks</li><li data-only="day">Token economy</li><li data-only="full">Option: your own project</li></ul>
+      <span class="labs" data-day="Lab 10 · Labs 9, 11, 12 as demo">Labs 9–12</span>
     </a>
   </div>
   <p class="lead" style="margin-top:2em; font-size:0.85em">Keys in a deck: <code>S</code> speaker notes, <code>F</code> full screen, <code>Esc</code> overview. Click a lab timer to start it, double-click to reset.</p>
 </main>
+<script src="variant.js"></script>
+<script>
+var current = document.querySelector('.variants [data-variant="' + document.documentElement.dataset.variant + '"]');
+current.setAttribute('aria-current', 'page');
+</script>
 </body>
 </html>

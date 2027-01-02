@@ -17,7 +17,7 @@
 <!-- ============ OPENING ============ -->
 <section class="title-slide">
   <a class="logo" href="https://martinelli.ch" target="_blank" rel="noopener" aria-label="Martinelli GmbH"></a>
-  <span class="tag">Part 3 of 3 · Day 2 · 10:00–13:00</span>
+  <span class="tag" data-day="One-day workshop · Part 3 of 3 · 14:20–17:00">Part 3 of 3 · Day 2 · 10:00–13:00</span>
   <h1>Brownfield and the harness</h1>
   <p class="contact-name">Reverse engineering · harness engineering · guardrails · hooks · the Werkstatt</p>
   <dl class="contacts">
@@ -29,32 +29,42 @@
 </section>
 
 <section class="overview-slide">
-  <div class="eyebrow"><b>The workshop</b><span>10:00</span></div>
+  <div class="eyebrow"><b>The workshop</b><span data-day="14:20">10:00</span></div>
   <h2>Where we are</h2>
   <div class="parts">
     <div class="part-card">
-      <span class="when">Day 1 · 10:00–13:00 · done</span>
+      <span class="when" data-day="09:00–11:20 · done">Day 1 · 10:00–13:00 · done</span>
       <h3>1 · From vision to use cases</h3>
       <ul><li>Requirements, diagram, entity model</li><li>Specified, reviewed use case</li></ul>
     </div>
     <div class="part-card">
-      <span class="when">Day 1 · 14:00–17:00 · done</span>
+      <span class="when" data-day="11:20–14:20 · done">Day 1 · 14:00–17:00 · done</span>
       <h3>2 · From use cases to code and tests</h3>
-      <ul><li>Implement, test, coverage</li><li>Change a requirement</li><li>Processes and E2E tests</li></ul>
+      <ul><li>Implement, test, coverage</li><li>Change a requirement</li><li data-only="full">Processes and E2E tests</li></ul>
     </div>
     <div class="part-card now">
-      <span class="when">Day 2 · 10:00–13:00 · now</span>
+      <span class="when" data-day="14:20–17:00 · now">Day 2 · 10:00–13:00 · now</span>
       <h3>3 · Brownfield and the harness</h3>
-      <ul><li>Reverse engineering</li><li>Harness engineering, guides and sensors</li><li>Guardrails: ArchUnit, hooks, SonarQube</li><li>The Werkstatt: a software factory</li><li>Option: work on your own project</li></ul>
+      <ul><li>Reverse engineering</li><li>Harness engineering, guides and sensors</li><li>Guardrails: ArchUnit, hooks, SonarQube</li><li>The Werkstatt: a software factory</li><li data-only="full">Option: work on your own project</li></ul>
     </div>
   </div>
-  <p class="kicker">Yesterday you steered the agent step by step. Today we build what lets it run without you.</p>
+  <p class="kicker" data-day="So far you steered the agent step by step. Now we build what lets it run without you.">Yesterday you steered the agent step by step. Today we build what lets it run without you.</p>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Agenda</b><span>Part 3 · 180 minutes</span></div>
-  <h2>This morning</h2>
-  <div class="timeline dense">
+  <div class="eyebrow"><b>Agenda</b><span data-day="Part 3 · 160 minutes">Part 3 · 180 minutes</span></div>
+  <h2 data-day="Until 17:00">This morning</h2>
+  <div class="timeline" data-only="day">
+    <div class="t">14:20</div><div>Brownfield: from code back to the spec, demo of Lab 9</div><div class="d">20'</div>
+    <div class="t">14:40</div><div class="muted">Break</div><div class="d">15'</div>
+    <div class="t">14:55</div><div>Harness engineering: guides, sensors, guardrails, hooks</div><div class="d">15'</div>
+    <div class="t">15:10</div><div class="lab">Lab 10 · Sensors and hooks at work</div><div class="d">25'</div>
+    <div class="t">15:35</div><div>Turn guidelines into guardrails, demo of Lab 11</div><div class="d">15'</div>
+    <div class="t">15:50</div><div>The Werkstatt: a software factory, demo of Lab 12</div><div class="d">20'</div>
+    <div class="t">16:10</div><div>Lessons from customer projects, risks, token economy</div><div class="d">15'</div>
+    <div class="t">16:25</div><div>Take-home labs, questions, buffer</div><div class="d">35'</div>
+  </div>
+  <div class="timeline dense" data-only="full">
     <div class="t">10:00</div><div>Recap, environment check</div><div class="d">10'</div>
     <div class="t">10:10</div><div>Brownfield: from code back to the spec</div><div class="d">15'</div>
     <div class="t">10:25</div><div class="lab">Lab 9 · Reverse engineering: PetClinic or your project</div><div class="d">25'</div>
@@ -71,7 +81,7 @@
   </div>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Before we start</b><span>10:03</span></div>
   <h2>Environment for today</h2>
   <div class="cols3">
@@ -104,7 +114,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
   <p class="small muted" style="margin-top:0.4em">Labs 11 and 12 continue in your HRS repository from yesterday, unless you work on your own project.</p>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Your project</b><span>10:06</span></div>
   <h2>Working on your own project</h2>
   <div class="cols">
@@ -133,14 +143,14 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
 
 <!-- ============ BROWNFIELD ============ -->
 <section class="divider">
-  <div class="eyebrow"><b>Brownfield</b><span>10:10</span></div>
+  <div class="eyebrow"><b>Brownfield</b><span data-day="14:22">10:10</span></div>
   <div class="num">06 · BROWNFIELD</div>
   <h2>From code back to the spec</h2>
   <p>Most systems already exist. They have code, but no specification.</p>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Brownfield</b><span>10:10</span></div>
+  <div class="eyebrow"><b>Brownfield</b><span data-day="14:22">10:10</span></div>
   <h2>Brownfield workflow</h2>
   <div class="diagram"><img src="brownfield.png" style="max-height:290px" alt="The AI agent reads the code, tests and documentation of the existing system and generates use cases and the entity model. The software engineer and the requirements engineer review them."></div>
   <div class="diagram-note">
@@ -150,7 +160,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
   </div>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Brownfield</b><span>10:14</span></div>
   <h2>Five steps to a baseline</h2>
   <div class="cols" style="grid-template-columns: 1.25fr 1fr; align-items:start">
@@ -175,7 +185,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
 </section>
 
 <section>
-  <div class="eyebrow"><b>Brownfield</b><span>10:19</span></div>
+  <div class="eyebrow"><b>Brownfield</b><span data-day="14:25">10:19</span></div>
   <h2>What the code cannot tell you</h2>
   <div class="cols">
     <div class="box">
@@ -203,10 +213,10 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
 </section>
 
 <!-- ============ LAB 9 ============ -->
-<section class="lab" data-background-color="var(--lab)">
+<section id="lab-9" class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
-    <div class="eyebrow"><b>Hands-on</b><span>10:25–10:50</span></div>
-    <button class="timer" data-minutes="25" type="button">25:00</button>
+    <div class="eyebrow"><b data-day="Demo · take-home lab">Hands-on</b><span data-day="14:28–14:40">10:25–10:50</span></div>
+    <button class="timer" data-minutes-day="12" data-minutes="25" type="button">25:00</button>
   </div>
   <div style="display:flex; gap:0.6em; align-items:flex-end; margin-bottom:0.3em">
     <span class="lab-no">9</span><h2 style="margin:0">Reverse engineering</h2>
@@ -242,16 +252,27 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
   <aside class="notes">Expect around 8–12 use cases. Typical bug candidate: owner search by last name is a prefix match and case handling differs per database; the pet birth date may lie in the future. Ask: what would the business say?</aside>
 </section>
 
+<section class="divider" data-only="day">
+  <div class="lab-head">
+    <div class="eyebrow"><b>Break</b><span>14:40–14:55</span></div>
+    <button class="timer" data-minutes="15" type="button">15:00</button>
+  </div>
+  <div class="num">BREAK</div>
+  <h2>15 minutes</h2>
+  <p>Start <code>./mvnw verify</code> in the PetClinic now if it has not run yet.</p>
+  <aside class="notes">Start the Werkstatt run for the demo of Lab 12 now, so the report is ready at 16:00.</aside>
+</section>
+
 <!-- ============ HARNESS ============ -->
 <section class="divider">
-  <div class="eyebrow"><b>Harness</b><span>10:50</span></div>
+  <div class="eyebrow"><b>Harness</b><span data-day="14:55">10:50</span></div>
   <div class="num">07 · HARNESS ENGINEERING</div>
   <h2>Everything around the model</h2>
   <p>The model is the same for everybody. The harness makes the difference.</p>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Harness</b><span>10:50</span></div>
+  <div class="eyebrow"><b>Harness</b><span data-day="14:55">10:50</span></div>
   <h2>Harness engineering</h2>
   <p class="small" style="margin-top:-0.4em"><b>The harness</b> is everything around the model that makes the agent reliable. Goal: less review effort and higher quality.</p>
   <div class="harness">
@@ -268,7 +289,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
 </section>
 
 <section>
-  <div class="eyebrow"><b>Harness</b><span>10:53</span></div>
+  <div class="eyebrow"><b>Harness</b><span data-day="14:58">10:53</span></div>
   <h2>Guides and sensors</h2>
   <div class="gs">
     <div class="box gs-guides">
@@ -292,7 +313,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
 </section>
 
 <section>
-  <div class="eyebrow"><b>Harness</b><span>10:56</span></div>
+  <div class="eyebrow"><b>Harness</b><span data-day="15:02">10:56</span></div>
   <h2>Guidelines, guardrails, architecture</h2>
   <div class="cols3">
     <div class="box">
@@ -329,7 +350,7 @@ cd petclinic &amp;&amp; ./mvnw verify                                          #
   </div>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Harness</b><span>10:59</span></div>
   <h2>The 4+1 views, and where they live</h2>
   <div class="cols" style="grid-template-columns: 1.15fr 1fr">
@@ -359,7 +380,7 @@ docs/
 </section>
 
 <!-- ============ PETCLINIC HARNESS ============ -->
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>PetClinic</b><span>11:05</span></div>
   <h2>The PetClinic: decisions first</h2>
   <div class="cols" style="grid-template-columns: 1.2fr 1fr">
@@ -387,7 +408,7 @@ docs/
   </div>
 </section>
 
-<section class="sensors">
+<section data-only="full" class="sensors">
   <div class="eyebrow"><b>PetClinic</b><span>11:09</span></div>
   <h2>Sensors in detail</h2>
   <table>
@@ -409,7 +430,7 @@ docs/
 </section>
 
 <section class="sensors">
-  <div class="eyebrow"><b>PetClinic</b><span>11:13</span></div>
+  <div class="eyebrow"><b>PetClinic</b><span data-day="15:06">11:13</span></div>
   <h2>Hooks guard the session</h2>
   <table>
     <tr><th>Hook</th><th>What it does</th><th>Event</th></tr>
@@ -426,7 +447,7 @@ docs/
   </div>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>PetClinic</b><span>11:17</span></div>
   <h2>SonarQube as a sensor</h2>
   <div class="cols">
@@ -453,7 +474,7 @@ docs/
 </section>
 
 <!-- ============ BREAK ============ -->
-<section class="divider">
+<section data-only="full" class="divider">
   <div class="lab-head">
     <div class="eyebrow"><b>Break</b><span>11:20–11:40</span></div>
     <button class="timer" data-minutes="20" type="button">20:00</button>
@@ -466,8 +487,8 @@ docs/
 <!-- ============ LAB 10 ============ -->
 <section class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
-    <div class="eyebrow"><b>Hands-on</b><span>11:40–12:00</span></div>
-    <button class="timer" data-minutes="20" type="button">20:00</button>
+    <div class="eyebrow"><b>Hands-on</b><span data-day="15:10–15:35">11:40–12:00</span></div>
+    <button class="timer" data-minutes-day="25" data-minutes="20" type="button">20:00</button>
   </div>
   <div style="display:flex; gap:0.6em; align-items:flex-end; margin-bottom:0.3em">
     <span class="lab-no">10</span><h2 style="margin:0">Sensors and hooks at work</h2>
@@ -500,7 +521,7 @@ docs/
 
 <!-- ============ GUIDELINES TO GUARDRAILS ============ -->
 <section>
-  <div class="eyebrow"><b>Guardrails</b><span>12:00</span></div>
+  <div class="eyebrow"><b>Guardrails</b><span data-day="15:35">12:00</span></div>
   <h2>Turn guidelines into guardrails</h2>
   <div class="cols">
     <div>
@@ -531,10 +552,10 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <!-- ============ LAB 11 ============ -->
-<section class="lab" data-background-color="var(--lab)">
+<section id="lab-11" class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
-    <div class="eyebrow"><b>Hands-on</b><span>12:05–12:25</span></div>
-    <button class="timer" data-minutes="20" type="button">20:00</button>
+    <div class="eyebrow"><b data-day="Demo · take-home lab">Hands-on</b><span data-day="15:40–15:50">12:05–12:25</span></div>
+    <button class="timer" data-minutes-day="10" data-minutes="20" type="button">20:00</button>
   </div>
   <div style="display:flex; gap:0.6em; align-items:flex-end; margin-bottom:0.3em">
     <span class="lab-no">11</span><h2 style="margin:0">Harden the harness</h2>
@@ -564,14 +585,14 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 
 <!-- ============ WERKSTATT ============ -->
 <section class="divider">
-  <div class="eyebrow"><b>Werkstatt</b><span>12:25</span></div>
+  <div class="eyebrow"><b>Werkstatt</b><span data-day="15:50">12:25</span></div>
   <div class="num">08 · THE WERKSTATT</div>
   <h2>A software factory</h2>
   <p>From approved use case to tested pull request, without steering every step.</p>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Werkstatt</b><span>12:25</span></div>
+  <div class="eyebrow"><b>Werkstatt</b><span data-day="15:50">12:25</span></div>
   <h2>First by hand: one team, shared decisions</h2>
   <div class="stations">
     <div class="st human"><span class="who">1</span><b>Spec reviewed</b><code>/spec-review</code> green</div><span class="arr">→</span>
@@ -590,7 +611,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
   <p class="kicker">Steps 3 to 6 are always the same. That is what the Werkstatt automates.</p>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Werkstatt</b><span>12:28</span></div>
   <h2>Roles and branch model</h2>
   <div class="cols" style="grid-template-columns: 1.15fr 1fr">
@@ -613,7 +634,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Werkstatt</b><span>12:32</span></div>
+  <div class="eyebrow"><b>Werkstatt</b><span data-day="15:53">12:32</span></div>
   <h2>Stations and gates</h2>
   <div class="stations">
     <div class="st gate"><span class="who">G1</span><b>Spec lint</b>Ids, links, weak words, blocking questions</div><span class="arr">→</span>
@@ -636,7 +657,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Werkstatt</b><span>12:36</span></div>
+  <div class="eyebrow"><b>Werkstatt</b><span data-day="15:57">12:36</span></div>
   <h2>The andon cord</h2>
   <div class="cols">
     <div>
@@ -661,15 +682,15 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <!-- ============ LAB 12 ============ -->
-<section class="lab" data-background-color="var(--lab)">
+<section id="lab-12" class="lab" data-background-color="var(--lab)">
   <div class="lab-head">
-    <div class="eyebrow"><b>Hands-on</b><span>12:40–12:45 · runs in the background</span></div>
-    <button class="timer" data-minutes="5" type="button">5:00</button>
+    <div class="eyebrow"><b data-day="Demo · take-home lab">Hands-on</b><span data-day="16:00–16:10">12:40–12:45 · runs in the background</span></div>
+    <button class="timer" data-minutes-day="10" data-minutes="5" type="button">5:00</button>
   </div>
   <div style="display:flex; gap:0.6em; align-items:flex-end; margin-bottom:0.3em">
     <span class="lab-no">12</span><h2 style="margin:0">Start a Werkstatt run</h2>
   </div>
-  <p class="small" style="margin:0 0 0.2em">In your HRS Codespace, with a use case that is specified but not built yet (Lab 3 bonus). None? Watch the run on the projector. Own project: pick the use case you would send through first, and the gate it would fail today.</p>
+  <p class="small" data-day="Demo on the projector: one use case that is specified but not built yet. At home, use your second use case from the Lab 3 bonus." style="margin:0 0 0.2em">In your HRS Codespace, with a use case that is specified but not built yet (Lab 3 bonus). None? Watch the run on the projector. Own project: pick the use case you would send through first, and the gate it would fail today.</p>
   <div class="cmd">
     <code class="alt">git switch -c change/reserve-room</code>
     <code class="alt">Status: Approved → git commit -am "Approve UC-###"</code>
@@ -684,7 +705,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
       </ul>
     </div>
     <div>
-      <h3>At 12:55</h3>
+      <h3 data-day="When it has finished">At 12:55</h3>
       <ul>
         <li>Open <code>.werkstatt/report.md</code> in the worktree</li>
         <li>Outcome? How many fix rounds? What did it cost?</li>
@@ -696,14 +717,14 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 
 <!-- ============ PRACTICE ============ -->
 <section class="divider">
-  <div class="eyebrow"><b>Practice</b><span>12:45</span></div>
+  <div class="eyebrow"><b>Practice</b><span data-day="16:10">12:45</span></div>
   <div class="num">09 · PRACTICE</div>
   <h2>Lessons from customer projects</h2>
   <p>What changes when a team works like this every day.</p>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Practice</b><span>12:45</span></div>
+  <div class="eyebrow"><b>Practice</b><span data-day="16:10">12:45</span></div>
   <h2>Two bottlenecks</h2>
   <div class="cols">
     <div class="box">
@@ -726,7 +747,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
   </div>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Practice</b><span>12:47</span></div>
   <h2>Impact on the architecture</h2>
   <p class="small" style="margin-top:-0.4em">Context is the first bottleneck: the agent sees only what fits, and every file in the context is paid for again in every turn.</p>
@@ -759,7 +780,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
   <p class="small muted" style="margin-top:0.7em">Teams get smaller: 1–2 developers per self-contained system, Kanban, progress per use case. <b>Architecture is now also a cost decision.</b></p>
 </section>
 
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Practice</b><span>12:49</span></div>
   <h2>Risk-based review at Anthropic</h2>
   <div class="review">
@@ -794,7 +815,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Risks</b><span>12:51</span></div>
+  <div class="eyebrow"><b>Risks</b><span data-day="16:14">12:51</span></div>
   <h2>Risks and how to handle them</h2>
   <table>
     <tr><th>Risk</th><th>Mitigation</th></tr>
@@ -808,7 +829,30 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
   </table>
 </section>
 
-<section>
+<section data-only="day">
+  <div class="eyebrow"><b>Token economy</b><span>16:19</span></div>
+  <h2>Input tokens drive the cost</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Context per turn × number of turns. The whole history is sent again with every turn, and letting the agent search the repository burns tokens fast. Output is the small part.</p>
+      <h3 style="margin-top:0.8em">Measure cost per use case</h3>
+      <p class="small">Take a baseline from spec to test. It should fall as specs and structure improve. <b>What are your numbers from today?</b></p>
+    </div>
+    <div class="box">
+      <h3>Levers</h3>
+      <ul>
+        <li>One use case per session, then close it</li>
+        <li>Point to files instead of letting it search</li>
+        <li>Keep specs short and focused</li>
+        <li>Keep the prompt cache: do not switch model or MCPs mid-session</li>
+        <li>Cheap models for boilerplate, strong models for design and review</li>
+        <li>Subagents keep the main context clean</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-only="full">
   <div class="eyebrow"><b>Practice</b><span>12:53</span></div>
   <h2>Harness engineering in practice</h2>
   <div class="cols">
@@ -825,7 +869,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <!-- ============ WRAP-UP ============ -->
-<section>
+<section data-only="full">
   <div class="eyebrow"><b>Wrap-up</b><span>12:55</span></div>
   <h2>Your Werkstatt run</h2>
   <div class="cols">
@@ -850,7 +894,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 </section>
 
 <section>
-  <div class="eyebrow"><b>Wrap-up</b><span>12:58</span></div>
+  <div class="eyebrow"><b>Wrap-up</b><span data-day="16:25">12:58</span></div>
   <h2>Try it on your own stack</h2>
   <ul>
     <li><b>Pick one real use case:</b> small, but with real business rules</li>
@@ -862,9 +906,22 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
   <p class="kicker">Specs and the harness reduce non-determinism. You stay responsible for the quality.</p>
 </section>
 
+<section data-only="day">
+  <div class="eyebrow"><b>Wrap-up</b><span>16:28</span></div>
+  <h2>Take the other labs home</h2>
+  <table>
+    <tr><th>Lab</th><th>What you do</th><th>Slides of the 1.5-day workshop</th></tr>
+    <tr><td><b>8</b></td><td>From a business process to an end-to-end test, or a second use case</td><td><a href="part-2.html#/lab-8">slides/part-2.html#/lab-8</a></td></tr>
+    <tr><td><b>9</b></td><td>Reverse engineer the Spring PetClinic or one module of your own project</td><td><a href="part-3.html#/lab-9">slides/part-3.html#/lab-9</a></td></tr>
+    <tr><td><b>11</b></td><td>Write an ADR, enforce it with a test, add a Stop hook</td><td><a href="part-3.html#/lab-11">slides/part-3.html#/lab-11</a></td></tr>
+    <tr><td><b>12</b></td><td>Start a Werkstatt run with your second use case</td><td><a href="part-3.html#/lab-12">slides/part-3.html#/lab-12</a></td></tr>
+  </table>
+  <p class="small muted" style="margin-top:1em">The README of the lab repository describes every lab. Check first that you may use your own code with an AI agent.</p>
+</section>
+
 <section class="title-slide">
   <a class="logo" href="https://martinelli.ch" target="_blank" rel="noopener" aria-label="Martinelli GmbH"></a>
-  <div class="eyebrow"><b>Thank you</b><span>13:00</span></div>
+  <div class="eyebrow"><b>Thank you</b><span data-day="16:30">13:00</span></div>
   <h1>Questions?</h1>
   <p class="contact-name">Simon Martinelli</p>
   <dl class="contacts">
@@ -882,6 +939,7 @@ exit 2  # blocks, stderr goes to the agent</code></pre>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script src="variant.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>
