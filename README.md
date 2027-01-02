@@ -1,18 +1,27 @@
 # HRS - Spec-Driven Development Workshop
 
-This is the companion application for the two-day workshop **Spec-Driven Development with the AI Unified Process**.
+This is the companion application for the workshop **Spec-Driven Development with the AI Unified Process**. The
+workshop runs in 1.5 days or in one day.
 
 You build a hotel reservation system (HRS) from a three-line vision to tested code with the **AI Unified Process**
-and an AI agent (Claude Code recommended; Copilot CLI, Codex or others work too). On day 2 you reverse engineer an
+and an AI agent (Claude Code recommended; Copilot CLI, Codex or others work too). In part 3 you reverse engineer an
 existing system and harden the harness around the agent.
 
-| Part | When                 | Topic                                                                 | Labs  | Slides                                   |
-|------|----------------------|-----------------------------------------------------------------------|-------|------------------------------------------|
-| 1    | Day 1, 10:00–13:00   | From vision to use cases                                              | 1–4   | [`slides/part-1.html`](slides/part-1.html) |
-| 2    | Day 1, 14:00–17:00   | From use cases to code and tests                                      | 5–8   | [`slides/part-2.html`](slides/part-2.html) |
-| 3    | Day 2, 10:00–13:00   | Reverse engineering, harness engineering, guardrails, hooks, Werkstatt | 9–12  | [`slides/part-3.html`](slides/part-3.html) |
+| Part | 1.5 days             | 1 day       | Topic                                                                  | Labs | Slides                                     |
+|------|----------------------|-------------|------------------------------------------------------------------------|------|--------------------------------------------|
+| 1    | Day 1, 10:00–13:00   | 09:00–11:20 | From vision to use cases                                               | 1–4  | [`slides/part-1.html`](slides/part-1.html) |
+| 2    | Day 1, 14:00–17:00   | 11:20–14:20 | From use cases to code and tests                                       | 5–8  | [`slides/part-2.html`](slides/part-2.html) |
+| 3    | Day 2, 10:00–13:00   | 14:20–17:00 | Reverse engineering, harness engineering, guardrails, hooks, Werkstatt | 9–12 | [`slides/part-3.html`](slides/part-3.html) |
 
-Open [`slides/index.html`](slides/index.html) for the overview.
+Open [`slides/index.html`](slides/index.html) and choose **1.5 days** or **1 day**. The choice adds `?days=1` to the
+links; without it a deck shows the 1.5-day workshop.
+
+In the one-day workshop you do labs 1–7 and 10 yourself. Labs 9, 11 and 12 are a demo and lab 8 is homework. Build the
+PetClinic of part 3 before the workshop.
+
+To change the slides, edit one deck for both variants. `data-only="day"` and `data-only="full"` mark content for one
+variant, `data-day="…"` holds the text for the one-day workshop, and `data-minutes-day="…"` its timer
+(see [`slides/variant.js`](slides/variant.js)).
 
 ## Start Your Environment
 
